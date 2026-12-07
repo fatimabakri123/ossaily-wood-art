@@ -1,8 +1,14 @@
-
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
-import { getProducts } from '../services/productService'
-import type { ProductWithCategory } from '../types/database'
+import {
+  getCategoryBySlug,
+  getProducts,
+} from '../services/productService'
+import type {
+  Category,
+  ProductWithCategory,
+} from '../types/database'
 
 type ProductsProps = {
   language?: 'en' | 'ar'
@@ -12,8 +18,11 @@ export default function Products({
   language = 'en',
 }: ProductsProps) {
   const isArabic = language === 'ar'
+  const [searchParams] = useSearchParams()
+  const categorySlug = searchParams.get('category')
 
   const [products, setProducts] = useState<ProductWithCategory[]>([])
+  const [category, setCategory] = useState<Category | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -24,14 +33,32 @@ export default function Products({
       try {
         setLoading(true)
         setError(null)
+        setCategory(null)
 
-        const result = await getProducts()
+        let categoryId: string | undefined
+
+        if (categorySlug) {
+          const selectedCategory = await getCategoryBySlug(categorySlug)
+
+          if (!selectedCategory) {
+            throw new Error('Category not found.')
+          }
+
+          categoryId = selectedCategory.id
+
+          if (isMounted) {
+            setCategory(selectedCategory)
+          }
+        }
+
+        const result = await getProducts(categoryId)
 
         if (isMounted) {
           setProducts(result)
         }
       } catch (err) {
         if (isMounted) {
+          setProducts([])
           setError(
             err instanceof Error
               ? err.message
@@ -50,7 +77,23 @@ export default function Products({
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [categorySlug])
+
+  const pageTitle = category
+    ? isArabic
+      ? category.name_ar
+      : category.name_en
+    : isArabic
+      ? 'منتجاتنا'
+      : 'Our Products'
+
+  const pageDescription = category
+    ? isArabic
+      ? category.description_ar || 'اكتشف مجموعتنا من القطع الخشبية المصنوعة بعناية.'
+      : category.description_en || 'Explore our thoughtfully crafted wooden collection.'
+    : isArabic
+      ? 'قطع خشبية مصممة بعناية لتضيف لمسة مميزة ودفئاً إلى مساحتك.'
+      : 'Thoughtfully crafted wooden pieces to bring warmth and character to your space.'
 
   return (
     <main
@@ -59,24 +102,18 @@ export default function Products({
     >
       <section className="products-header">
         <p className="products-eyebrow">
-          {isArabic ? 'اكتشفوا مجموعتنا' : 'DISCOVER OUR COLLECTION'}
+          {isArabic ? 'اكتشف مجموعتنا' : 'DISCOVER OUR COLLECTION'}
         </p>
 
-        <h1>
-          {isArabic ? 'منتجاتنا' : 'Our Products'}
-        </h1>
+        <h1>{pageTitle}</h1>
 
-        <p>
-          {isArabic
-            ? 'قطع خشبية مصممة بعناية لتضفي لمسة مميزة ودفئاً على مساحتكم.'
-            : 'Thoughtfully crafted wooden pieces to bring warmth and character to your space.'}
-        </p>
+        <p>{pageDescription}</p>
       </section>
 
       <section className="products-grid-section">
         {loading && (
           <p className="products-message">
-            {isArabic ? 'جارٍ تحميل المنتجات...' : 'Loading products...'}
+            {isArabic ? 'جاري تحميل المنتجات...' : 'Loading products...'}
           </p>
         )}
 
@@ -91,8 +128,8 @@ export default function Products({
         {!loading && !error && products.length === 0 && (
           <p className="products-message">
             {isArabic
-              ? 'لا توجد منتجات متاحة حالياً.'
-              : 'No products available yet.'}
+              ? 'لا توجد منتجات متاحة في هذا التصنيف حالياً.'
+              : 'No products available in this category yet.'}
           </p>
         )}
 

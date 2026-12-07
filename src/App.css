@@ -2020,3 +2020,33 @@
 [dir="rtl"] .checkout-field textarea {
   text-align: right;
 }
+
+/* Navbar brand logo */
+.site-header .brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.site-header .brand-logo {
+  display: block;
+  width: 155px;
+  height: 58px;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 900px) {
+  .site-header .brand-logo {
+    width: 135px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 650px) {
+  .site-header .brand-logo {
+    width: 120px;
+    height: 46px;
+  }
+}

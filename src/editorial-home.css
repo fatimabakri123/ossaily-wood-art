@@ -1351,3 +1351,874 @@ body {
     height: 300px;
   }
 }
+
+
+
+/* =====================================
+   OSSAILY — FOUR LUXURY WOOD COLLECTIONS
+===================================== */
+
+.lux-collection-grid-four {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 34px 28px !important;
+  width: 100%;
+}
+
+.lux-collection-card-four {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.lux-collection-card-four .lux-collection-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.45 / 1;
+  min-height: 0 !important;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+
+.lux-collection-card-four .lux-collection-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.lux-collection-card-four:hover .lux-collection-image img {
+  transform: scale(1.055);
+}
+
+.lux-collection-card-four .lux-collection-number {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+.lux-collection-card-four .lux-collection-arrow {
+  position: absolute;
+  bottom: 17px;
+  inset-inline-end: 17px;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #49362a;
+  border-radius: 50%;
+  transition: transform .3s ease, background .3s ease;
+}
+
+.lux-collection-card-four:hover .lux-collection-arrow {
+  transform: rotate(45deg);
+  background: #49362a;
+  color: #fff;
+}
+
+.lux-collection-card-four .lux-collection-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0 4px;
+}
+
+.lux-collection-card-four .lux-collection-caption h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 400;
+  color: #49362a;
+}
+
+.lux-collection-card-four .lux-collection-caption > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #756b62;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .lux-collection-grid-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px 13px !important;
+  }
+
+  .lux-collection-card-four .lux-collection-image {
+    aspect-ratio: .82 / 1;
+  }
+
+  .lux-collection-card-four .lux-collection-caption {
+    display: block;
+    padding-top: 11px;
+  }
+
+  .lux-collection-card-four .lux-collection-caption h3 {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .lux-collection-card-four .lux-collection-caption > span {
+    margin-top: 7px;
+    font-size: 9px;
+  }
+
+  .lux-collection-card-four .lux-collection-arrow {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+
+/* Homepage category section */
+.lux-home-categories {
+  padding: 76px clamp(22px, 7vw, 100px) !important;
+  background: #ffffff !important;
+}
+
+.lux-home-categories .lux-section-heading {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.lux-home-categories .lux-collection-grid-four {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+@media (max-width: 650px) {
+  .lux-home-categories {
+    padding: 48px 20px !important;
+  }
+}
+/* Homepage categories - vertical list */
+.lux-home-categories {
+  padding: 76px clamp(22px, 7vw, 100px) !important;
+  background: #ffffff !important;
+}
+
+.lux-home-categories .lux-section-heading {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.lux-home-categories .lux-collection-grid-four {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  max-width: 1100px;
+  margin: 35px auto 0;
+}
+
+.lux-home-categories .lux-collection-card-four {
+  width: 100% !important;
+  min-height: 90px;
+  aspect-ratio: auto !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8e8e8;
+  background: #ffffff !important;
+  padding: 22px 8px;
+}
+
+.lux-home-categories .lux-collection-card-four img {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  .lux-home-categories {
+    padding: 48px 20px !important;
+  }
+
+  .lux-home-categories .lux-collection-card-four {
+    min-height: 76px;
+    padding: 18px 4px;
+  }
+}
+
+/* FIX: Homepage categories - full image banners stacked vertically */
+.lux-home-categories .lux-collection-grid-four {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 22px !important;
+  max-width: 1100px;
+  margin: 35px auto 0;
+}
+
+.lux-home-categories .lux-collection-card-four {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 5 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+.lux-home-categories .lux-collection-card-four img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+@media (max-width: 650px) {
+  .lux-home-categories .lux-collection-card-four {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
+
+/* Category titles - visible over each image */
+.lux-home-categories .lux-collection-card-four {
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+.lux-home-categories .lux-collection-card-four img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  z-index: -2 !important;
+}
+
+.lux-home-categories .lux-collection-card-four > *:not(img) {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.lux-home-categories .lux-collection-card-four h2,
+.lux-home-categories .lux-collection-card-four h3,
+.lux-home-categories .lux-collection-card-four h4,
+.lux-home-categories .lux-collection-card-four span,
+.lux-home-categories .lux-collection-card-four p {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.8) !important;
+}
+
+
+/* FINAL CATEGORY CARD LAYOUT */
+.lux-home-categories .lux-collection-grid-four {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
+  max-width: 1100px !important;
+  margin: 35px auto 0 !important;
+}
+
+.lux-home-categories .lux-collection-card-four {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 6 !important;
+  min-height: 220px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 0 !important;
+  background: #49362A !important;
+}
+
+.lux-home-categories .lux-collection-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: -1 !important;
+}
+
+.lux-home-categories .lux-collection-image::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,.65),
+    rgba(0,0,0,.12)
+  ) !important;
+  z-index: 1 !important;
+}
+
+.lux-home-categories .lux-collection-image img {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  z-index: 0 !important;
+}
+
+.lux-home-categories .lux-collection-number {
+  position: absolute !important;
+  top: 22px !important;
+  left: 24px !important;
+  z-index: 3 !important;
+  color: white !important;
+}
+
+.lux-home-categories .lux-collection-arrow {
+  position: absolute !important;
+  top: 20px !important;
+  right: 24px !important;
+  z-index: 3 !important;
+  color: white !important;
+}
+
+.lux-home-categories .lux-collection-caption {
+  position: absolute !important;
+  inset: auto 30px 28px 30px !important;
+  z-index: 4 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.lux-home-categories .lux-collection-caption h3 {
+  display: block !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: clamp(22px, 3vw, 34px) !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,.5) !important;
+}
+
+.lux-home-categories .lux-collection-caption > span {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+@media (max-width: 650px) {
+  .lux-home-categories .lux-collection-card-four {
+    aspect-ratio: 4 / 3 !important;
+    min-height: 190px !important;
+  }
+
+  .lux-home-categories .lux-collection-caption {
+    inset: auto 18px 20px 18px !important;
+  }
+}
+
+
+/* FINAL FIX - category banners */
+.lux-home-categories .lux-collection-card-four {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: clamp(260px, 30vw, 360px) !important;
+  min-height: 260px !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  padding: 0 !important;
+  background: #49362A !important;
+}
+
+/* Image layer */
+.lux-home-categories .lux-collection-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+}
+
+.lux-home-categories .lux-collection-image img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  z-index: 0 !important;
+}
+
+.lux-home-categories .lux-collection-image::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,.68) 0%,
+    rgba(0,0,0,.35) 55%,
+    rgba(0,0,0,.12) 100%
+  ) !important;
+  z-index: 1 !important;
+}
+
+/* Category number */
+.lux-home-categories .lux-collection-number {
+  position: absolute !important;
+  top: 24px !important;
+  inset-inline-start: 28px !important;
+  z-index: 3 !important;
+  color: #fff !important;
+  font-size: 13px !important;
+}
+
+/* Small clean arrow */
+.lux-home-categories .lux-collection-arrow {
+  position: absolute !important;
+  top: 22px !important;
+  inset-inline-end: 28px !important;
+  z-index: 3 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  padding: 0 !important;
+  color: #fff !important;
+  background: rgba(255,255,255,.12) !important;
+  border: 1px solid rgba(255,255,255,.65) !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+/* Text - centered vertically and never clipped */
+.lux-home-categories .lux-collection-caption {
+  position: absolute !important;
+  top: 50% !important;
+  bottom: auto !important;
+  left: 34px !important;
+  right: 34px !important;
+  inset-inline-start: 34px !important;
+  inset-inline-end: 34px !important;
+  z-index: 4 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  padding: 12px 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  transform: translateY(-50%) !important;
+}
+
+.lux-home-categories .lux-collection-caption h3 {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #fff !important;
+  font-family: Georgia, serif !important;
+  font-size: clamp(24px, 3vw, 38px) !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.5) !important;
+}
+
+.lux-home-categories .lux-collection-caption > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .lux-home-categories .lux-collection-card-four {
+    height: 240px !important;
+    min-height: 240px !important;
+  }
+
+  .lux-home-categories .lux-collection-caption {
+    left: 20px !important;
+    right: 20px !important;
+    inset-inline-start: 20px !important;
+    inset-inline-end: 20px !important;
+  }
+
+  .lux-home-categories .lux-collection-caption h3 {
+    font-size: 25px !important;
+  }
+}
+
+
+/* ==========================================
+   FINAL CATEGORY DESIGN
+   IMAGE ON TOP - TITLE BELOW
+========================================== */
+
+.lux-home-categories .lux-collection-grid-four {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 28px !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 35px auto 0 !important;
+}
+
+.lux-home-categories .lux-collection-card-four {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #e9e5df !important;
+  text-decoration: none !important;
+  isolation: auto !important;
+}
+
+/* IMAGE CONTAINER */
+.lux-home-categories .lux-collection-image {
+  display: block !important;
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: clamp(220px, 32vw, 390px) !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+  background: #eee9e2 !important;
+}
+
+.lux-home-categories .lux-collection-image img {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  z-index: 0 !important;
+}
+
+/* Remove old image overlay */
+.lux-home-categories .lux-collection-image::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* NUMBER */
+.lux-home-categories .lux-collection-number {
+  position: absolute !important;
+  top: 20px !important;
+  left: 22px !important;
+  z-index: 3 !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+}
+
+/* ARROW */
+.lux-home-categories .lux-collection-arrow {
+  position: absolute !important;
+  top: 16px !important;
+  right: 18px !important;
+  z-index: 3 !important;
+  width: 38px !important;
+  height: 38px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  color: #ffffff !important;
+  background: rgba(0,0,0,.35) !important;
+  border: 1px solid rgba(255,255,255,.7) !important;
+  box-shadow: none !important;
+}
+
+/* TITLE CONTAINER BELOW IMAGE */
+.lux-home-categories .lux-collection-caption {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  min-height: 105px !important;
+  height: auto !important;
+  padding: 22px 26px !important;
+  margin: 0 !important;
+  gap: 10px !important;
+  background: #ffffff !important;
+  transform: none !important;
+  z-index: 2 !important;
+}
+
+/* CATEGORY NAME */
+.lux-home-categories .lux-collection-caption h3 {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #49362A !important;
+  font-family: Georgia, serif !important;
+  font-size: clamp(23px, 2.5vw, 32px) !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  text-shadow: none !important;
+}
+
+/* DISCOVER COLLECTION */
+.lux-home-categories .lux-collection-caption > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  position: static !important;
+  color: #98734F !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* HOVER */
+.lux-home-categories .lux-collection-card-four img {
+  transition: transform .6s ease !important;
+}
+
+.lux-home-categories .lux-collection-card-four:hover img {
+  transform: scale(1.035) !important;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .lux-home-categories .lux-collection-grid-four {
+    gap: 20px !important;
+  }
+
+  .lux-home-categories .lux-collection-image {
+    height: 230px !important;
+  }
+
+  .lux-home-categories .lux-collection-caption {
+    min-height: 90px !important;
+    padding: 18px 16px !important;
+  }
+
+  .lux-home-categories .lux-collection-caption h3 {
+    font-size: 23px !important;
+  }
+}
+
+
+/* SHOW THE COMPLETE CATEGORY IMAGE - NO CROPPING */
+.lux-home-categories .lux-collection-image {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+.lux-home-categories .lux-collection-image img {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+/* Keep number and arrow over the image */
+.lux-home-categories .lux-collection-number,
+.lux-home-categories .lux-collection-arrow {
+  z-index: 5 !important;
+}
+
+
+
+
+/* Balanced category images */
+.lux-home-categories .lux-collection-image {
+  width: 100% !important;
+  max-width: 340px !important;
+  height: 230px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+.lux-home-categories .lux-collection-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.lux-home-categories .lux-collection-card-four {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+/* Portrait category images */
+.lux-home-categories .lux-collection-image {
+  width: 260px !important;
+  max-width: 100% !important;
+  height: 360px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+.lux-home-categories .lux-collection-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+/* ===== FINAL PORTRAIT CATEGORY CARDS ===== */
+
+.lux-home-categories .lux-collection-grid-four {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 28px !important;
+  width: 100% !important;
+  align-items: stretch !important;
+}
+
+.lux-home-categories .lux-collection-card-four {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: 340px !important;
+  min-height: 500px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  background: #fff !important;
+  border: 1px solid #e9e3da !important;
+}
+
+.lux-home-categories .lux-collection-image {
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 370px !important;
+  min-height: 370px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: #f8f5f0 !important;
+}
+
+.lux-home-categories .lux-collection-image img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.lux-home-categories .lux-collection-card-four > *:not(.lux-collection-image) {
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .lux-home-categories .lux-collection-grid-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  .lux-home-categories .lux-collection-card-four {
+    min-height: 390px !important;
+  }
+
+  .lux-home-categories .lux-collection-image {
+    height: 280px !important;
+    min-height: 280px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .lux-home-categories .lux-collection-grid-four {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lux-home-categories .lux-collection-card-four {
+    max-width: 340px !important;
+  }
+}
+
+
+/* ===== MOBILE: CATEGORIES ONE UNDER ANOTHER ===== */
+
+@media (max-width: 768px) {
+  .lux-home-categories .lux-collection-grid-four {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    width: 100% !important;
+    padding: 0 16px !important;
+  }
+
+  .lux-home-categories .lux-collection-card-four {
+    width: 100% !important;
+    max-width: 420px !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  .lux-home-categories .lux-collection-image {
+    width: 100% !important;
+    height: 360px !important;
+    min-height: 360px !important;
+  }
+
+  .lux-home-categories .lux-collection-card-four h3 {
+    font-size: 25px !important;
+  }
+}
+

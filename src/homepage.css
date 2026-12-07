@@ -926,3 +926,128 @@
   }
 }
 
+
+/* =====================================
+   OSSAILY — FOUR LUXURY WOOD COLLECTIONS
+===================================== */
+
+.lux-collection-grid-four {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 34px 28px !important;
+  width: 100%;
+}
+
+.lux-collection-card-four {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.lux-collection-card-four .lux-collection-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.45 / 1;
+  min-height: 0 !important;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+
+.lux-collection-card-four .lux-collection-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.lux-collection-card-four:hover .lux-collection-image img {
+  transform: scale(1.055);
+}
+
+.lux-collection-card-four .lux-collection-number {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+.lux-collection-card-four .lux-collection-arrow {
+  position: absolute;
+  bottom: 17px;
+  inset-inline-end: 17px;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #49362a;
+  border-radius: 50%;
+  transition: transform .3s ease, background .3s ease;
+}
+
+.lux-collection-card-four:hover .lux-collection-arrow {
+  transform: rotate(45deg);
+  background: #49362a;
+  color: #fff;
+}
+
+.lux-collection-card-four .lux-collection-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0 4px;
+}
+
+.lux-collection-card-four .lux-collection-caption h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 400;
+  color: #49362a;
+}
+
+.lux-collection-card-four .lux-collection-caption > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #756b62;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .lux-collection-grid-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px 13px !important;
+  }
+
+  .lux-collection-card-four .lux-collection-image {
+    aspect-ratio: .82 / 1;
+  }
+
+  .lux-collection-card-four .lux-collection-caption {
+    display: block;
+    padding-top: 11px;
+  }
+
+  .lux-collection-card-four .lux-collection-caption h3 {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .lux-collection-card-four .lux-collection-caption > span {
+    margin-top: 7px;
+    font-size: 9px;
+  }
+
+  .lux-collection-card-four .lux-collection-arrow {
+    width: 34px;
+    height: 34px;
+  }
+}

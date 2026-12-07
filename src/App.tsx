@@ -171,56 +171,84 @@ useEffect(() => {
         </div>
       </div>
 
-      <section className="lux-collections" id="collections">
-        <div className="lux-section-heading">
-          <div>
-            <span className="lux-eyebrow">{t.collectionsEyebrow}</span>
-            <h2>{t.collectionsTitle}</h2>
-          </div>
-          <p>{t.collectionsDescription}</p>
-        </div>
 
-        <div className="lux-collection-grid">
-          <Link to="/products" className="lux-collection-card lux-collection-large">
+      <section className="lux-home-categories">
+        <div className="lux-collection-grid-four">
+
+          <Link to="/products?category=wooden-art" className="lux-collection-card-four">
             <div className="lux-collection-image">
-              <img src="/images/wooden-wall-art.jpg" alt="Wooden wall art collection" loading="lazy" />
+              <img src="/images/wood.jpg" alt="Wooden Art" loading="lazy" />
               <span className="lux-collection-number">01</span>
               <span className="lux-collection-arrow"><ArrowUpRight size={22} /></span>
             </div>
             <div className="lux-collection-caption">
-              <h3>{t.wallArt}</h3>
+              <h3>{isArabic ? 'فن الخشب' : 'Wooden Art'}</h3>
               <span>{t.discover} <ArrowUpRight size={14} /></span>
             </div>
           </Link>
 
-          <div className="lux-collection-side">
-            <Link to="/products" className="lux-collection-card">
-              <div className="lux-collection-image">
-                <img src="/images/home-decor.jpg" alt="Wooden home décor collection" loading="lazy" />
-                <span className="lux-collection-number">02</span>
-                <span className="lux-collection-arrow"><ArrowUpRight size={22} /></span>
-              </div>
-              <div className="lux-collection-caption">
-                <h3>{t.decor}</h3>
-                <span>{t.discover} <ArrowUpRight size={14} /></span>
-              </div>
-            </Link>
+          <Link to="/products?category=wooden-wall-decoration" className="lux-collection-card-four">
+            <div className="lux-collection-image">
+              <img src="/images/products/wood%20tree.jpg" alt="Wooden Wall Decoration" loading="lazy" />
+              <span className="lux-collection-number">02</span>
+              <span className="lux-collection-arrow"><ArrowUpRight size={22} /></span>
+            </div>
+            <div className="lux-collection-caption">
+              <h3>{isArabic ? 'ديكورات خشبية للحائط' : 'Wooden Wall Decoration'}</h3>
+              <span>{t.discover} <ArrowUpRight size={14} /></span>
+            </div>
+          </Link>
 
-            <Link to="/products" className="lux-collection-card">
-              <div className="lux-collection-image">
-                <img src="/images/personalized-detail.jpg" alt="Personalized wooden creations" loading="lazy" />
-                <span className="lux-collection-number">03</span>
-                <span className="lux-collection-arrow"><ArrowUpRight size={22} /></span>
-              </div>
-              <div className="lux-collection-caption">
-                <h3>{t.personal}</h3>
-                <span>{t.discover} <ArrowUpRight size={14} /></span>
-              </div>
-            </Link>
-          </div>
+          <Link to="/products?category=wooden-home-accessories" className="lux-collection-card-four">
+            <div className="lux-collection-image">
+              <img src="/images/products/tray.jpg" alt="Wooden Home Accessories" loading="lazy" />
+              <span className="lux-collection-number">03</span>
+              <span className="lux-collection-arrow"><ArrowUpRight size={22} /></span>
+            </div>
+            <div className="lux-collection-caption">
+              <h3>{isArabic ? 'إكسسوارات منزلية خشبية' : 'Wooden Home Accessories'}</h3>
+              <span>{t.discover} <ArrowUpRight size={14} /></span>
+            </div>
+          </Link>
+
+          <Link to="/products?category=custom-made-wooden-designs" className="lux-collection-card-four">
+            <div className="lux-collection-image">
+              <img src="/images/products/wood%20shelf.jpg" alt="Custom-Made Wooden Designs" loading="lazy" />
+              <span className="lux-collection-number">04</span>
+              <span className="lux-collection-arrow"><ArrowUpRight size={22} /></span>
+            </div>
+            <div className="lux-collection-caption">
+              <h3>{isArabic ? 'تصاميم خشبية حسب الطلب' : 'Custom-Made Wooden Designs'}</h3>
+              <span>{t.discover} <ArrowUpRight size={14} /></span>
+            </div>
+          </Link>
+
+          <Link to="/products?category=wooden-clocks-functional-art" className="lux-collection-card-four">
+            <div className="lux-collection-image">
+              <img src="/images/products/clock.jpg" alt="Wooden Clocks and Functional Art" loading="lazy" />
+              <span className="lux-collection-number">05</span>
+              <span className="lux-collection-arrow"><ArrowUpRight size={22} /></span>
+            </div>
+            <div className="lux-collection-caption">
+              <h3>{isArabic ? 'ساعات وقطع خشبية عملية' : 'Wooden Clocks & Functional Art'}</h3>
+              <span>{t.discover} <ArrowUpRight size={14} /></span>
+            </div>
+          </Link>
+
+          <Link to="/products?category=personalized-wooden-gifts" className="lux-collection-card-four">
+            <div className="lux-collection-image">
+              <img src="/images/personalized-detail.jpg" alt="Personalized Wooden Gifts" loading="lazy" />
+              <span className="lux-collection-number">06</span>
+              <span className="lux-collection-arrow"><ArrowUpRight size={22} /></span>
+            </div>
+            <div className="lux-collection-caption">
+              <h3>{isArabic ? 'هدايا خشبية مخصصة' : 'Personalized Wooden Gifts'}</h3>
+              <span>{t.discover} <ArrowUpRight size={14} /></span>
+            </div>
+          </Link>
+
         </div>
       </section>
-
       <section className="lux-featured">
         <div className="lux-section-heading">
           <div>
@@ -353,8 +381,11 @@ export default function App() {
 
           <header className="site-header">
             <Link className="brand-wordmark" to="/" onClick={closeMenu}>
-              <span className="brand-name">OSSAILY</span>
-              <span className="brand-subtitle">WOOD ART</span>
+              <img
+                className="brand-logo"
+                src="/images/ossaily-logo.webp"
+                alt="Ossaily Wood Art"
+              />
             </Link>
 
             <button
@@ -450,6 +481,12 @@ export default function App() {
     </div>
   )
 }
+
+
+
+
+
+
 
 
 
