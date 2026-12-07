@@ -2050,3 +2050,34 @@
     height: 46px;
   }
 }
+
+/* Owner Login button */
+.site-shell .owner-login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid #98734F;
+  border-radius: 2px;
+  background: #49362A;
+  color: #F5F0E8 !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.site-shell .owner-login-link:hover {
+  background: #98734F;
+  border-color: #98734F;
+  color: #ffffff !important;
+}
+
+@media (max-width: 650px) {
+  .site-shell .owner-login-link {
+    padding: 8px 9px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+}

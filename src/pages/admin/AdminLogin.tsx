@@ -1,5 +1,5 @@
 ﻿
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, ArrowLeft, LockKeyhole } from 'lucide-react'
@@ -13,7 +13,49 @@ export default function AdminLogin() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [checkingSession, setCheckingSession] = useState(true)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    let active = true
+
+    const checkExistingSession = async () => {
+      try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession()
+
+        if (!session) {
+          if (active) setCheckingSession(false)
+          return
+        }
+
+        const { data: profile, error: profileError } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', session.user.id)
+          .single()
+
+        if (!active) return
+
+        if (!profileError && profile?.role === 'admin') {
+          navigate('/admin', { replace: true })
+          return
+        }
+
+        setCheckingSession(false)
+      } catch (err) {
+        console.error('Session check failed:', err)
+        if (active) setCheckingSession(false)
+      }
+    }
+
+    checkExistingSession()
+
+    return () => {
+      active = false
+    }
+  }, [navigate])
 
   const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -63,6 +105,10 @@ export default function AdminLogin() {
     } finally {
       setLoading(false)
     }
+  }
+
+  if (checkingSession) {
+    return <div className="admin-loading">Checking owner session...</div>
   }
 
   return (
