@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+﻿﻿import { useEffect, useState } from 'react'
 import {
   ArrowUpRight,
   Menu,
@@ -359,6 +359,7 @@ export default function App() {
     ourStory: isArabic ? 'قصتنا' : 'Our Story',
     contact: isArabic ? 'تواصل معنا' : 'Contact',
     cart: isArabic ? 'السلة' : 'Cart',
+    ownerLogin: isArabic ? 'دخول المالك' : 'Owner Login',
     footerText: isArabic
       ? 'فنّ في الخشب، وحكاية في كل قطعة.'
       : 'Art in Wood. A Story in Every Piece.',
@@ -436,6 +437,8 @@ export default function App() {
                 <ShoppingBag size={19} />
                 <span>{content.cart}</span>
                 <span className="cart-count">{itemCount}</span>
+              </Link>              <Link to="/admin/login" className="owner-login-link" onClick={closeMenu}>
+                {content.ownerLogin}
               </Link>
 
               <button
@@ -481,14 +484,3 @@ export default function App() {
     </div>
   )
 }
-
-
-
-
-
-
-
-
-
-
-
